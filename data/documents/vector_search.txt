@@ -1,0 +1,32 @@
+Vector Search and Embeddings
+=============================
+
+What Are Embeddings?
+--------------------
+Embeddings are numerical representations of text (or other data) in a high-dimensional vector space. Each word, sentence, or document is mapped to a dense vector of floating-point numbers, typically between 768 and 1536 dimensions. Semantically similar texts are mapped to nearby points in this space, making it possible to measure similarity mathematically.
+
+How Vector Search Works
+-----------------------
+Vector search (also called semantic search or approximate nearest neighbor search) finds the most semantically similar items in a vector database for a given query. The query is first converted to an embedding, then compared to all stored embeddings using a distance metric such as cosine similarity or Euclidean distance. The closest vectors are returned as the most relevant matches.
+
+Unlike keyword search, vector search understands meaning rather than exact word matches. For example, "car" and "automobile" would be found as similar even though they share no letters.
+
+FAISS (Facebook AI Similarity Search)
+--------------------------------------
+FAISS is an open-source library developed by Facebook AI Research for efficient similarity search over large collections of dense vectors. It supports billions of vectors and offers multiple index types. The most common are:
+
+- Flat Index (IndexFlatL2 or IndexFlatIP): Exact brute-force search. Accurate but slow for large datasets. Best for under 100k vectors.
+- IVF Index (IndexIVFFlat): Inverted file index that clusters vectors and searches only nearby clusters. Faster but slightly less accurate.
+- HNSW (Hierarchical Navigable Small World): Graph-based index with very fast query times and high recall. Popular in production systems.
+
+Chunking Strategies
+-------------------
+Documents must be split into chunks before embedding. Chunking strategy significantly impacts retrieval quality. Common strategies include:
+
+Fixed-size chunking splits text every N tokens (e.g., 256, 512, or 1024 tokens) with some overlap to avoid cutting sentences mid-thought. Sentence-level chunking splits on sentence boundaries, preserving grammatical units. Semantic chunking uses embedding similarity to group related sentences together.
+
+Overlap is important: a 10–20% overlap between adjacent chunks helps prevent losing context at chunk boundaries. Too much overlap wastes storage; too little causes brittle boundaries.
+
+Embedding Models
+----------------
+The choice of embedding model affects retrieval quality significantly. OpenAI's text-embedding-ada-002 and text-embedding-3-small are popular choices offering strong performance. Open-source alternatives include Sentence-BERT (SBERT), E5, and BGE models from HuggingFace. Larger embedding dimensions generally capture more nuance but require more storage and compute.

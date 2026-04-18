@@ -1,0 +1,26 @@
+Production RAG Systems and Architecture
+========================================
+
+RAG Pipeline Components
+------------------------
+A production RAG system consists of two major pipelines: the indexing pipeline (offline) and the query pipeline (online).
+
+The indexing pipeline runs once (or on a schedule) to ingest documents. It loads raw documents, splits them into chunks, computes embeddings for each chunk, and stores the chunks and their embeddings in a vector database. Metadata such as document source, creation date, and chunk position is stored alongside embeddings to support filtering.
+
+The query pipeline runs on every user request. It takes the user query, computes its embedding, searches the vector database for top-k similar chunks, constructs a prompt with the retrieved chunks, calls the LLM API, and returns the answer. Latency-sensitive applications must optimize both retrieval speed and LLM response time.
+
+Vector Databases
+----------------
+Several vector databases are available for production use. FAISS is an in-memory library best suited for research and small-to-medium scale applications. Pinecone is a managed cloud vector database with automatic scaling and filtering support. Weaviate and Qdrant are open-source vector databases with rich filtering capabilities. ChromaDB is a lightweight embedded database popular for prototyping. For large enterprise deployments, pgvector adds vector search to PostgreSQL, allowing teams to use existing database infrastructure.
+
+Hybrid Search
+-------------
+Pure vector search sometimes misses exact keyword matches that are critical in technical domains (e.g., product model numbers, API names, error codes). Hybrid search combines dense vector search with sparse keyword search (BM25) to get the benefits of both. Results from both systems are merged using reciprocal rank fusion (RRF) or a weighted combination. Hybrid search typically outperforms pure vector search on domain-specific datasets.
+
+Reranking
+---------
+After initial retrieval, a reranker model scores each retrieved chunk against the query and reorders them by relevance. Rerankers are cross-encoders that take both the query and chunk as input (unlike bi-encoders used for retrieval), producing more accurate relevance scores at the cost of higher latency. Popular rerankers include Cohere Rerank, BGE-Reranker, and cross-encoder models from sentence-transformers. Adding a reranker typically improves answer quality at the cost of 50–200ms additional latency.
+
+Caching and Optimization
+------------------------
+Semantic caching stores recent query embeddings and their answers, returning cached results for semantically similar future queries without hitting the LLM. This reduces latency and cost significantly for repetitive question patterns. Query rewriting uses an LLM to rephrase ambiguous queries before retrieval, improving chunk matching. Streaming responses send LLM tokens to the client as they are generated, improving perceived responsiveness.

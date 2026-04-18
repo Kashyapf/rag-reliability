@@ -1,0 +1,24 @@
+Retrieval-Augmented Generation (RAG)
+=====================================
+
+Retrieval-Augmented Generation (RAG) is an AI framework that enhances Large Language Models (LLMs) by connecting them to external knowledge sources at inference time. Rather than relying solely on information encoded during training, RAG systems first retrieve relevant documents from a knowledge base and then provide those documents as context to the LLM before generating a response.
+
+How RAG Works
+-------------
+RAG operates in two main phases: retrieval and generation.
+
+In the retrieval phase, the user query is converted into a vector embedding using an embedding model. This embedding is then compared against a database of pre-computed document embeddings using similarity search (typically cosine similarity or dot product). The top-k most similar document chunks are retrieved.
+
+In the generation phase, the retrieved chunks are inserted into the LLM prompt as context. The LLM is instructed to base its answer only on the provided context, reducing hallucination and grounding responses in real data.
+
+Why RAG Matters
+---------------
+LLMs have a knowledge cutoff and cannot access private or updated information. RAG solves this by providing a plug-and-play way to inject fresh, relevant, or domain-specific knowledge without retraining the model. This makes RAG especially useful for enterprise chatbots, document Q&A, and knowledge management systems.
+
+RAG vs Fine-tuning
+------------------
+Fine-tuning permanently bakes knowledge into model weights, requiring expensive retraining when data changes. RAG externalizes the knowledge into a vector database, allowing real-time updates without touching the model. RAG is cheaper, faster to update, and more interpretable since you can inspect exactly which documents were retrieved.
+
+Limitations of RAG
+------------------
+RAG is not perfect. Retrieval quality depends heavily on embedding quality and chunking strategy. Poor chunking can split related information across chunks, reducing coherence. If the relevant answer is not in the retrieved chunks, the LLM may hallucinate or say it does not know. RAG systems can also be slow due to the retrieval step added to each query.

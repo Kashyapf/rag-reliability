@@ -1,0 +1,62 @@
+{
+  "exp1_topk": {
+    "k=1": {
+      "answer_correctness": 0.75,
+      "faithfulness": 0.867,
+      "context_relevance": 0.867,
+      "composite": 0.828
+    },
+    "k=3": {
+      "answer_correctness": 0.793,
+      "faithfulness": 0.933,
+      "context_relevance": 0.867,
+      "composite": 0.864
+    },
+    "k=5": {
+      "answer_correctness": 0.805,
+      "faithfulness": 1.0,
+      "context_relevance": 0.867,
+      "composite": 0.891
+    }
+  },
+  "exp2_prompt": {
+    "basic": {
+      "answer_correctness": 0.642,
+      "faithfulness": 0.067,
+      "context_relevance": 0.867,
+      "composite": 0.525
+    },
+    "strict": {
+      "answer_correctness": 0.797,
+      "faithfulness": 0.933,
+      "context_relevance": 0.867,
+      "composite": 0.866
+    },
+    "cot": {
+      "answer_correctness": 0.813,
+      "faithfulness": 0.933,
+      "context_relevance": 0.867,
+      "composite": 0.871
+    }
+  },
+  "exp3_filtering": {
+    "no_filter": {
+      "answer_correctness": 0.814,
+      "faithfulness": 0.933,
+      "context_relevance": 0.867,
+      "composite": 0.871
+    },
+    "filter_0.3": {
+      "answer_correctness": 0.811,
+      "faithfulness": 1.0,
+      "context_relevance": 0.867,
+      "composite": 0.893
+    },
+    "filter_0.4": {
+      "answer_correctness": 0.735,
+      "faithfulness": 1.0,
+      "context_relevance": 0.867,
+      "composite": 0.867
+    }
+  }
+}

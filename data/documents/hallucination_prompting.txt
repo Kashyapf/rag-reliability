@@ -1,0 +1,42 @@
+LLM Hallucination and Prompt Engineering
+=========================================
+
+What Is Hallucination?
+-----------------------
+Hallucination in Large Language Models refers to the phenomenon where the model generates text that is factually incorrect, fabricated, or not grounded in the provided context. Hallucinations occur because LLMs are trained to produce fluent, plausible text rather than strictly factual text. The model optimizes for token prediction probability, not factual accuracy.
+
+Types of Hallucinations
+-----------------------
+Intrinsic hallucination occurs when the model contradicts information explicitly present in the provided context. Extrinsic hallucination occurs when the model produces information that cannot be verified or contradicted by the given context — it simply invents facts. In RAG systems, intrinsic hallucinations are more detectable since we can compare the answer against retrieved chunks.
+
+Why Prompts Matter
+------------------
+Prompt engineering is the practice of designing input prompts to guide LLM behavior toward more reliable, accurate, and useful outputs. The structure, wording, and constraints in a prompt significantly affect the quality of LLM responses.
+
+A poorly written prompt like "Answer the question: {query}" gives the LLM freedom to draw from its training data regardless of context, increasing hallucination risk. A well-written prompt explicitly constrains the model.
+
+Effective RAG Prompts
+---------------------
+A high-quality RAG prompt should include the following elements:
+
+1. A strict instruction to use only the provided context
+2. An explicit fallback instruction (e.g., say "I don't know" if the answer is not in context)
+3. The retrieved context clearly labeled
+4. The user question clearly separated from the context
+
+Example of a good RAG prompt:
+"You are a helpful assistant. Answer the question using ONLY the information provided in the context below. If the answer cannot be found in the context, respond with 'I don't know'. Do not use any outside knowledge.
+
+Context:
+{retrieved_chunks}
+
+Question: {query}
+Answer:"
+
+Zero-Shot vs Few-Shot Prompting
+--------------------------------
+Zero-shot prompting provides only instructions with no examples. Few-shot prompting includes 2–5 examples of question-answer pairs to demonstrate the desired format and behavior. In RAG evaluation, few-shot prompting can improve faithfulness scoring since the LLM-as-judge better understands the grading criteria from examples.
+
+Chain-of-Thought Prompting
+---------------------------
+Chain-of-thought (CoT) prompting asks the model to reason step-by-step before giving a final answer. Adding "Think step by step" to a prompt often improves accuracy on complex reasoning tasks. For faithfulness evaluation in RAG, CoT helps the judge LLM explicitly trace whether each claim in the answer is supported by the context.

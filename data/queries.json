@@ -1,0 +1,77 @@
+[
+  {
+    "id": "q1",
+    "question": "What is Retrieval-Augmented Generation?",
+    "answer": "RAG is an AI framework that enhances LLMs by retrieving relevant documents from a knowledge base and using them as context during generation, reducing hallucination and grounding responses in real data."
+  },
+  {
+    "id": "q2",
+    "question": "How does vector search work?",
+    "answer": "Vector search converts a query into an embedding and compares it against stored document embeddings using distance metrics like cosine similarity, returning the most semantically similar results."
+  },
+  {
+    "id": "q3",
+    "question": "What is FAISS and when should you use it?",
+    "answer": "FAISS is an open-source library by Facebook AI Research for efficient similarity search over dense vectors. The Flat Index is best for under 100k vectors with exact search."
+  },
+  {
+    "id": "q4",
+    "question": "What is hallucination in LLMs?",
+    "answer": "Hallucination is when an LLM generates text that is factually incorrect or fabricated, because models optimize for plausible text generation rather than strict factual accuracy."
+  },
+  {
+    "id": "q5",
+    "question": "What should a good RAG prompt include?",
+    "answer": "A good RAG prompt should include a strict instruction to use only the provided context, a fallback instruction to say 'I don't know' if the answer is not found, clearly labeled context, and the user question."
+  },
+  {
+    "id": "q6",
+    "question": "What is faithfulness in RAG evaluation?",
+    "answer": "Faithfulness measures whether the generated answer is grounded in the retrieved context. A faithful answer contains only information directly traceable to the provided chunks."
+  },
+  {
+    "id": "q7",
+    "question": "What is the difference between RAG and fine-tuning?",
+    "answer": "Fine-tuning permanently bakes knowledge into model weights and requires expensive retraining when data changes. RAG externalizes knowledge to a vector database, allowing real-time updates without retraining."
+  },
+  {
+    "id": "q8",
+    "question": "What is chunking and why does overlap matter?",
+    "answer": "Chunking splits documents into smaller pieces for embedding. Overlap of 10-20% between adjacent chunks prevents losing context at chunk boundaries."
+  },
+  {
+    "id": "q9",
+    "question": "What is context relevance in RAG?",
+    "answer": "Context relevance measures whether the retrieved chunks actually contain information needed to answer the query. Low context relevance usually causes downstream hallucination."
+  },
+  {
+    "id": "q10",
+    "question": "What is hybrid search?",
+    "answer": "Hybrid search combines dense vector search with sparse keyword search (BM25) to get the benefits of both semantic and exact keyword matching, improving results on domain-specific datasets."
+  },
+  {
+    "id": "q11",
+    "question": "What is reranking in RAG?",
+    "answer": "Reranking uses a cross-encoder model to re-score retrieved chunks against the query and reorder them by relevance, improving answer quality at the cost of additional latency."
+  },
+  {
+    "id": "q12",
+    "question": "What is RAGAS?",
+    "answer": "RAGAS is an open-source framework that automates RAG evaluation using LLM-based scoring, measuring faithfulness, answer relevancy, context precision, and context recall."
+  },
+  {
+    "id": "q13",
+    "question": "What is chain-of-thought prompting?",
+    "answer": "Chain-of-thought prompting asks the model to reason step-by-step before giving a final answer, which improves accuracy on complex reasoning tasks."
+  },
+  {
+    "id": "q14",
+    "question": "What is semantic caching?",
+    "answer": "Semantic caching stores recent query embeddings and their answers, returning cached results for semantically similar future queries without hitting the LLM, reducing latency and cost."
+  },
+  {
+    "id": "q15",
+    "question": "What are the two main phases of a RAG system?",
+    "answer": "RAG operates in two phases: retrieval, where relevant document chunks are found using embedding similarity search, and generation, where the LLM uses the retrieved chunks as context to produce an answer."
+  }
+]

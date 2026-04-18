@@ -1,0 +1,25 @@
+Evaluation Metrics for RAG Systems
+=====================================
+
+Why Evaluation Is Hard
+-----------------------
+Evaluating RAG systems is challenging because answers can be correct in different ways. Two answers may express the same fact differently, making exact string matching useless. Human evaluation is accurate but expensive and slow. Automated evaluation using LLM-as-judge has become the dominant approach for rapid, scalable RAG assessment.
+
+Core RAG Metrics
+----------------
+
+Answer Correctness measures whether the final answer matches the expected ground truth. This can be computed as exact match (binary), F1 overlap of tokens, or semantic similarity using embedding cosine similarity. Semantic similarity is preferred because it handles paraphrasing gracefully.
+
+Faithfulness measures whether the answer is grounded in the retrieved context. A faithful answer contains only information that can be directly traced back to the provided chunks. Faithfulness is measured by asking an LLM judge: "Given this context, is this answer fully supported? Answer Yes or No." Faithfulness scores range from 0 to 1.
+
+Context Relevance measures whether the retrieved chunks actually contain information needed to answer the query. A high context relevance score means the retrieval step succeeded. Low context relevance usually causes downstream hallucination even if the LLM prompt is well-crafted, because the model has no relevant context to draw from.
+
+Context Recall measures whether all the information needed to answer the question was present in the retrieved context. It answers: "Did we retrieve enough?" A system can have high precision (retrieved chunks are relevant) but low recall (missed key chunks).
+
+RAGAS Framework
+---------------
+RAGAS (Retrieval Augmented Generation Assessment) is an open-source framework that automates RAG evaluation using LLM-based scoring. It measures faithfulness, answer relevancy, context precision, and context recall without requiring human annotators. RAGAS uses GPT-4 or similar models as judges and provides normalized scores between 0 and 1.
+
+Evaluation Pitfalls
+-------------------
+Using the same LLM for generation and evaluation creates a bias where the judge favors outputs matching its own style. Using weak judge models (e.g., GPT-3.5 for judging GPT-4 outputs) produces unreliable scores. Ground truth quality matters enormously: if the reference answers in your test set are incomplete or ambiguous, all metrics become noisy. Always manually review a sample of evaluated pairs to calibrate your automated scores.
